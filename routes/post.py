@@ -10,6 +10,13 @@ import bcrypt
 post_bp = Blueprint('post', __name__)
 
 
+def setar_login(id, nome):
+    session['logado'] = True
+    session['usuario_id'] = id
+
+    flash(f"Bem-vindo, {nome}!", "ccffcc")
+
+
 @post_bp.route("/login", methods=['POST'])
 def validar_login():
 
@@ -19,10 +26,7 @@ def validar_login():
     usuario = Usuario.query.filter_by(nome=nome).first()
 
     if usuario and bcrypt.checkpw(senha.encode('utf-8'), usuario.senha.encode('utf-8')):
-        session['logado'] = True
-        session['usuario_id'] = usuario.id
-
-        flash(f"Bem-vindo, {usuario.nome}!", "ccffcc")
+        setar_login(usuario.id, usuario.nome)
         return redirect(url_for("get.conta"))
 
     flash(f"Usuário ou Senha incorretos!", "ffcccc")
@@ -65,8 +69,10 @@ def validar_cadastro():
     db.session.add(novo_usuario)
     db.session.commit()
 
-    flash(f"Usuário cadastrado com sucesso!", "ccffcc")
-    return redirect(url_for("get.login"))
+    usuario = Usuario.query.filter_by(nome=nome).first()
+
+    setar_login(usuario.id, usuario.nome)
+    return redirect(url_for("get.conta"))
 
 
 

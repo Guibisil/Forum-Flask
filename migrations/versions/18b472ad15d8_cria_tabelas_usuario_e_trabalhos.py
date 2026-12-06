@@ -1,8 +1,8 @@
 """Cria tabelas Usuario e Trabalhos
 
-Revision ID: 537f538fb289
+Revision ID: 18b472ad15d8
 Revises: 
-Create Date: 2026-12-05 20:05:54.349215
+Create Date: 2026-12-05 21:41:02.266435
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '537f538fb289'
+revision = '18b472ad15d8'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -23,6 +23,7 @@ def upgrade():
     sa.Column('nome', sa.String(length=50), nullable=False),
     sa.Column('senha', sa.String(length=50), nullable=False),
     sa.Column('email', sa.String(length=50), nullable=False),
+    sa.Column('admin', sa.Boolean(), nullable=False),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('email'),
     sa.UniqueConstraint('nome')

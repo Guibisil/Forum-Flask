@@ -6,6 +6,12 @@ import jinja2
 
 get_bp = Blueprint('get', __name__)
 
+#erro 404
+@get_bp.errorhandler(404)
+def pagina_nao_encontrada(erro):
+    return render_template("404.html"), 404
+
+
 @get_bp.route('/')
 def index():
     posts = db.session.query(Post, Usuario.nome)\
@@ -58,14 +64,13 @@ def post(post_id):
 
     post = Post.query.get_or_404(post_id)
     autor_post = Usuario.query.get(post.usuario_id)
+    nome = autor_post.nome
 
     comentarios = db.session.query(Comentario, Usuario.nome)\
                         .filter_by(post_id=post.id)\
                         .join(Usuario, Comentario.usuario_id == Usuario.id)\
                         .order_by(Comentario.data.desc())\
-                        .all()
-
-    nome = autor_post.nome
+                        .all() 
 
     usuario_atual = session.get('usuario_id')
 
@@ -74,4 +79,6 @@ def post(post_id):
     else:
         autor = False
 
-    return render_template('post.html', post=post, nome_autor=nome, autor=autor, comentarios=comentarios)
+    usuario_admin = Usuario.query.get(usuario_atual)
+
+    return render_template('post.html', post=post, nome_autor=nome, autor=autor, comentarios=comentarios, admin=usuario_admin.admin)

@@ -8,6 +8,7 @@ class Usuario(db.Model):
     nome = db.Column(db.String(50), unique=True, nullable=False)
     senha = db.Column(db.String(50), nullable=False)
     email = db.Column(db.String(50), unique=True, nullable=False)
+    admin = db.Column(db.Boolean, default=False, nullable=False)
 
 class Post(db.Model):
     id = db.Column(db.Integer, primary_key=True)
