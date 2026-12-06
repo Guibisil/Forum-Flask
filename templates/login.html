@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block titulo %}Login{% endblock %}
+
+<!--main-->
+{% block conteudo %}
+
+    <section class="container">
+        <article class="p-3 border rounded-3 mx-auto" style="max-width: 300px;">
+            <div class="text-center">
+                <p class="h5">Login</p>
+            </div>
+
+            <form action="/login" method="POST">
+                <div class="mb-3">
+                    <label class="form-label" for="nome">Usuário:</label>
+                    <input class="form-control" placeholder="usuário..." id="nome" name="nome">
+                </div>
+                <div class="mb-5">
+                    <label class="form-label" for="senha">Senha:</label>
+                    <input type="password" class="form-control" placeholder="senha..." id="senha" name="senha">
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-outline-success" id="btn_cadastro">Cadastrar</button>
+                    <button class="btn btn-outline-primary" id="btn_login">Logar</button>
+                </div>
+            </form>
+        </article>
+
+        <!--validade form-->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <article class="container p-4">
+                        <div class="container rounded-3 text-start p-2 px-4 mx-auto" style="background-color: #{{ category }}; max-width: 400px;" id="aviso_bg">
+                            <span id="aviso">{{ message }}</span>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    
+    </section>
+
+    <script src="{{ url_for('static', filename='login.js') }}"></script>
+{%endblock%}

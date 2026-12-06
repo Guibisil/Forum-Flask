@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{post.titulo}}{% endblock %}
+
+<!--main-->
+{% block conteudo %}
+
+    <section class="container p-4">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <article class="container px-5 mb-5">
+                        <div class="container rounded-3 text-start p-2 px-4 mx-auto" style="background-color: #{{ category }};" id="aviso_bg">
+                            <span id="aviso">{{ message }}</span>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+
+        <article class="row pb-2" style="border-bottom: 1px solid black;">
+
+            <div class="px-4 col-6 d-flex align-items-end">
+                <a href="/" class="text-secondary">← Início</a>
+            </div>
+            
+            
+            <div class="col-6 px-4 pt-3 text-end">
+                {%if autor == true%} 
+
+                    <button class="btn btn-outline-danger rounded-5 px-2" data-bs-toggle="modal" data-bs-target="#myModal">
+                        <img src="../static/img/lixeira.png" style="height: 25px;">
+                    </button>
+
+                    <!-- The Modal -->
+                    <div class="modal fade" id="myModal">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+
+                            <!-- Modal Header -->
+                            <div class="modal-header">
+                                <h4 class="modal-title">Deletar Post</h4>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+
+                            <!-- Modal body -->
+                            <div class="modal-body text-center">
+                                <p class="h5">Você tem certeza?</p>
+                            </div>
+
+                            <!-- Modal footer -->
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cancelar</button>
+                                <form action="{{ url_for('post.deletar_post', post_id=post.id) }}" method="POST">
+                                    <button class="btn btn-danger">Confirmar</button>
+                                </form>
+                                
+                            </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                {%endif%}
+            </div>
+
+            <div class="col-6 px-4 mt-3">
+                <p class="h5"><b>Autor: </b>{{nome_autor}}</p>
+            </div>
+            <div class="col-6 px-4 mt-3 text-end">
+                <span class="h5"><b>Data: </b>{{ post.data.strftime('%d/%m/%Y') }}</span>   
+            </div>
+        </article>
+
+        <article class="p-3 pt-4">
+
+            <div class="my-3">
+                <p class="h3"><b>{{post.titulo}}</b></p>
+            </div>
+            <div>
+                <p style="white-space: pre-line;">{{post.conteudo}}</p>
+            </div>
+
+        </article>
+
+        <hr>
+
+        <article class="m-4">
+            <div class="row">
+                <div class="col-6 d-flex align-items-center"><p class="h5"><b>Comentários:</b></p></div>
+
+                <div class="col-6 text-end">
+                    <button class="btn btn-outline-primary" id="add">Adicionar Comentário</button>
+                </div>
+                
+            </div>
+
+
+            <div id="novo_comentario" hidden>
+                <form action="{{ url_for('post.novo_comentario', post_id=post.id) }}" method="POST">
+
+                        <div>
+                            <label for="comentario"></label>
+                            <textarea class="form-control" rows="2" id="comentario" name="comentario" placeholder="lorem ipsum dolor sit..."></textarea>
+                        </div>
+                        <div>
+                            <button class="btn btn-success my-3">Postar</button>
+                        </div>
+                    
+                </form>
+            </div>
+
+                {%if comentarios == []%}
+                    <div class="text-center my-3">
+                        <p class="text-secondary"><i>--- Este post ainda não tem comentários.---</i></p>
+                    </div>
+                    
+                
+                {%else%}
+
+                    <div class="p-4">
+
+                        {%for comentario, nome in comentarios%}
+
+                            <div class="border-bottom py-2 row">
+                                <div class="col-6">
+                                    <p><b><i>{{nome}}</i></b></p>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <p><i>{{ comentario.data.strftime('%d/%m/%Y %H:%M') }}</i></p>
+                                </div>
+
+                                <div class="col-6">
+                                    <p style="white-space: pre-line;">{{comentario.conteudo}}</p>
+                                </div>
+                            
+                            </div>
+
+                        {%endfor%}
+
+                    </div>
+
+                {%endif%}
+
+
+        </article>
+
+    </section>
+
+    <script src="{{ url_for('static', filename='post.js') }}"></script>
+
+{%endblock%}

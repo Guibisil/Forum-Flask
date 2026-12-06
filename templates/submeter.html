@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block titulo %}Submeter{% endblock %}
+
+<!--main-->
+{% block conteudo %}
+
+    <section class="container p-4">
+
+        <article class="px-4">
+            <a href="/" class="text-secondary">← Início</a>
+        </article>
+
+        <article class="px-4 pb-2" style="border-bottom: 1px solid black">
+            <p class="m-0 h2 pt-1">Criação de Post</p>
+        </article>
+
+        <!--validade form-->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <article class="container pt-3">
+                        <div class="container rounded-3 text-start p-2 px-4 mx-auto" style="background-color: #{{ category }};" id="aviso_bg">
+                            <span id="aviso">{{ message }}</span>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <article class="container p-4">
+            <form action="/submeter" method="POST">
+
+                <div class="my-3">
+                    <label class="form-label" for="titulo">Título:</label>
+                    <input type="text" class="form-control" id="titulo" name="titulo" placeholder="...">
+                </div>
+
+                <div class="my-3">
+                    <label for="conteudo">Conteúdo:</label>
+                    <textarea class="form-control" rows="5" id="conteudo" name="conteudo" placeholder="lorem ipsum dolor sit..."></textarea>
+                </div>
+
+                <div class="my-4 row">
+                    <div class="col-6">
+                        <button class="btn btn-outline-danger" id="btn_limpar">Limpar</button>
+                    </div>
+                    <div class="col-6 text-end">
+                        <button class="btn btn-success">Postar</button>
+                    </div>
+                    
+                </div>
+                
+            </form>
+
+        </article>
+
+    </section>
+
+    <script src="{{ url_for('static', filename='submeter.js') }}"></script>
+
+{%endblock%}

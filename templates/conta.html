@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block titulo %}Conta{% endblock %}
+
+<!--main-->
+{% block conteudo %}
+
+    <section class="container px-4 py-3">
+        <!--validade form-->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <article class="container px-5 mb-5">
+                        <div class="container rounded-3 text-start p-2 px-4 mx-auto" style="background-color: #{{ category }};" id="aviso_bg">
+                            <span id="aviso">{{ message }}</span>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <article class="px-4">
+            <a href="/" class="text-secondary">← Início</a>
+        </article>
+
+        <article class="row px-4 pb-2" style="border-bottom: 1px solid black;">
+            <div class="col-6"><p class="m-0 h2 pt-1" style="color:black">Informações da Conta</p></div>
+
+            <div class="col-6 text-end my-auto">
+                <a href="http://127.0.0.1:5000/login" style="color: red">Sair</a>
+            </div>
+        </article>
+
+        <article class="container px-5 py-4 row mb-5">
+
+            <div class="col-sm-3 d-flex justify-content-center align-items-center" style="border-right: solid 1px;">
+                <div class="rounded-5 border border-dark" style="background-color: lightgray;">
+                    <img src="../static/img/user.png" style="max-height: 150px;">
+                </div> 
+            </div>
+        
+            <div class="col-sm-9 p-4">
+                <form action="/conta" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label" for="nome">Usuário:</label>
+                        <input class="form-control" id="nome" name="nome" disabled>
+                    </div>
+                    <div class="mb-5">
+                        <label class="form-label" for="email">Email:</label>
+                        <input class="form-control" id="email" name="email" disabled>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-outline-secondary" id="btn_info">Editar Informações</button>
+                        <button class="btn btn-warning" id="btn_muda" disabled>Confirmar</button>
+                    </div>
+
+                </form>
+            </div>
+            
+        </article>
+
+        <article class="px-4 pb-2 pt-4" style="border-top: 1px solid black;">
+            <div class="col-6"><p class="m-0 h2 pt-1" style="color:black">Posts do Usuário</p></div>
+        </article>
+
+
+
+        {%if posts == []%}
+            <article class="container text-center my-5">
+                <p class="text-secondary"><i>--- Faça seu primeiro post! ---</i></p>
+            </article>
+
+        {%else%}
+            <article class="row g-3 p-3 pt-5">
+                {%for post in posts%}
+                    
+                    <div class="col-lg-6 p-4 m-0">
+                        <a href="{{ url_for('get.post', post_id=post.id) }}" style="text-decoration: none; color: black">
+                           <div class="shadow rounded-3 p-3">
+                                <div>
+                                    <p class="h4 py-2 titulo" title="{{post.titulo}}">
+                                        {{post.titulo}}
+                                    </p>
+                                </div>
+                                <hr>
+                                <span>{{ post.data.strftime('%d/%m/%Y') }}</span>     
+                            </div> 
+                        </a>
+                        
+                    </div>
+
+                {%endfor%}
+            </article>
+        
+        
+        {%endif%}
+    
+    </section>
+
+    <script src="{{ url_for('static', filename='conta.js') }}"></script>
+{%endblock%}

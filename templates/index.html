@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block titulo %}Início{% endblock %}
+
+<!--main-->
+{% block conteudo %}
+
+    <section class="container p-4">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <article class="container px-5 mb-5">
+                        <div class="container rounded-3 text-start p-2 px-4 mx-auto" style="background-color: #{{ category }};" id="aviso_bg">
+                            <span id="aviso">{{ message }}</span>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <article class="row pb-2" style="border-bottom: 1px solid black;">
+
+            <div class="col-sm-6 row p-0 m-0 pt-3">
+                <p class="h2"><b>Posts do Momento</b></p>
+            </div>
+
+            <div class="col-sm-6 p-0 pt-3 text-end">
+                <a href="/submeter">
+                    <button class="btn btn-success">Criar post</button>
+                </a>
+            </div>
+        </article>
+
+
+        {%if posts == []%}
+            <article class="container text-center my-5 pt-5">
+                <p class="text-secondary"><i>--- Nenhum Posts ainda. Seja o primeiro! ---</i></p>
+            </article>
+
+
+        {%else%}
+            <article class="row g-3 p-3 pt-5">
+                {%for post, nome in posts%}
+                    
+                    <div class="col-lg-6 p-4 m-0">
+                        <a href="{{ url_for('get.post', post_id=post.id) }}" style="text-decoration: none; color: black">
+                           <div class="shadow rounded-3 p-3">
+                                <div>
+                                    <p class="h4 py-2 titulo" title="{{post.titulo}}">
+                                        {{post.titulo}}
+                                    </p>
+                                </div>
+                                <hr>
+                                <p class="autor" title="{{nome}}"><b>{{nome}}</b></p>
+                                <span>{{ post.data.strftime('%d/%m/%Y') }}</span>     
+                            </div> 
+                        </a>
+                        
+                    </div>
+
+                {%endfor%}
+            </article>
+        
+        
+        {%endif%}
+
+    </section>
+
+{%endblock%}

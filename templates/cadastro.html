@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block titulo %}Cadastro{% endblock %}
+
+<!--main-->
+{% block conteudo %}
+
+    <section class="container">
+
+        <!--validade form-->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <article class="container p-4">
+                        <div class="container rounded-3 text-start p-2 px-4 mx-auto" style="background-color: #{{ category }}; max-width: 400px;" id="aviso_bg">
+                            <span id="aviso">{{ message }}</span>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <article class="p-3 border rounded-3 mx-auto" style="max-width: 300px;">
+            <div class="text-center">
+                <p class="h5">Cadastro</p>
+            </div>
+
+            <form action="/cadastro" method="POST">
+                <div class="mb-3">
+                    <label class="form-label" for="nome">Usuário:</label>
+                    <input class="form-control" placeholder="usuário..." id="nome" name="nome">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="senha">Senha:</label>
+                    <input type="password" class="form-control" placeholder="senha..." id="senha" name="senha">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="senha_conf">Confirmar senha:</label>
+                    <input type="password" class="form-control" placeholder="senha..." id="senha_conf" name="senha_conf">
+                </div>
+                <div class="mb-5">
+                    <label class="form-label" for="email">Email:</label>
+                    <input class="form-control" placeholder="email..." id="email" name="email">
+                </div>
+                <div>
+                    <button class="btn btn-outline-success" id="btn_cadastro">Cadastrar</button>
+                </div>
+            </form>
+        </article>
+    
+    </section>
+
+    <script src="{{ url_for('static', filename='cadastro.js') }}"></script>
+{%endblock%}
