@@ -1,10 +1,7 @@
 from flask import Blueprint, request, redirect, url_for
 from models import db, Post
-from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, session
-from flask_migrate import Migrate
+from flask import request, redirect, url_for, flash, session
 from models import db, Usuario, Post, Comentario
-import jinja2
-from routes.get import get_bp
 import bcrypt
 
 post_bp = Blueprint('post', __name__)

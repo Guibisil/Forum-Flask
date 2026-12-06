@@ -1,8 +1,6 @@
 from flask import Blueprint, render_template
-from flask import Flask, render_template, request, jsonify, redirect, url_for, flash, session
-from flask_migrate import Migrate
+from flask import render_template, jsonify, redirect, url_for, session
 from models import db, Usuario, Post, Comentario
-import jinja2
 
 get_bp = Blueprint('get', __name__)
 
