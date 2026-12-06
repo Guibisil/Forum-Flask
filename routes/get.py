@@ -78,5 +78,9 @@ def post(post_id):
         autor = False
 
     usuario_admin = Usuario.query.get(usuario_atual)
+    if usuario_admin:
+        admin = usuario_admin.admin
+    else:
+        admin = False
 
-    return render_template('post.html', post=post, nome_autor=nome, autor=autor, comentarios=comentarios, admin=usuario_admin.admin)
+    return render_template('post.html', post=post, nome_autor=nome, autor=autor, comentarios=comentarios, admin=admin)
